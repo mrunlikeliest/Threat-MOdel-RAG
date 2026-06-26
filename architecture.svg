@@ -1,0 +1,98 @@
+<svg viewBox="0 0 1120 720" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand', 'Comic Sans MS', cursive">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;display=swap');
+      .title { font-family: 'Caveat', cursive; }
+      .hand  { font-family: 'Patrick Hand', cursive; }
+    </style>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#d7d2c4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a3a3a"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="1120" height="720" fill="#fbf9f3"/>
+  <rect width="1120" height="720" fill="url(#dots)"/>
+
+  <text x="44" y="58" class="title" font-size="40" fill="#2b2b2b">Threat-Model RAG — Episode 01</text>
+  <text x="46" y="86" class="hand" font-size="18" fill="#7a7367">FastAPI + local LLM (LM Studio) · runs fully offline in WSL</text>
+
+  <!-- WSL trust boundary -->
+  <rect x="40" y="120" width="690" height="540" rx="18" fill="none" stroke="#8a64d6" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <text x="60" y="148" class="hand" font-size="18" fill="#8a64d6">WSL (Linux) — trust boundary</text>
+
+  <!-- Windows host boundary -->
+  <rect x="760" y="120" width="320" height="540" rx="18" fill="none" stroke="#d6649a" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <text x="780" y="148" class="hand" font-size="18" fill="#d6649a">Windows host</text>
+
+  <!-- User -->
+  <rect x="70" y="186" width="180" height="74" rx="12" fill="#fff" stroke="#3a3a3a" stroke-width="2"/>
+  <text x="160" y="218" class="hand" font-size="19" fill="#2b2b2b" text-anchor="middle">Client</text>
+  <text x="160" y="242" class="hand" font-size="15" fill="#6c665c" text-anchor="middle">POST /threat-model</text>
+
+  <!-- FastAPI app -->
+  <rect x="70" y="300" width="300" height="120" rx="12" fill="#efe7ff" stroke="#8a64d6" stroke-width="2"/>
+  <text x="220" y="330" class="hand" font-size="20" fill="#4a2f8f" text-anchor="middle">FastAPI / Uvicorn</text>
+  <text x="220" y="356" class="hand" font-size="15" fill="#5b4a8f" text-anchor="middle">/health</text>
+  <text x="220" y="378" class="hand" font-size="15" fill="#5b4a8f" text-anchor="middle">/threat-model</text>
+  <text x="220" y="400" class="hand" font-size="15" fill="#5b4a8f" text-anchor="middle">/reindex</text>
+
+  <!-- RAG core -->
+  <rect x="70" y="462" width="610" height="150" rx="12" fill="#fff" stroke="#3a3a3a" stroke-width="2"/>
+  <text x="90" y="490" class="hand" font-size="19" fill="#2b2b2b">RAG core</text>
+  <rect x="92" y="506" width="120" height="58" rx="9" fill="#fdf3d6" stroke="#caa94a" stroke-width="1.5"/>
+  <text x="152" y="540" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">chunk</text>
+  <rect x="232" y="506" width="120" height="58" rx="9" fill="#fdf3d6" stroke="#caa94a" stroke-width="1.5"/>
+  <text x="292" y="540" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">embed</text>
+  <rect x="372" y="506" width="150" height="58" rx="9" fill="#fdf3d6" stroke="#caa94a" stroke-width="1.5"/>
+  <text x="447" y="532" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">cosine</text>
+  <text x="447" y="552" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">retrieve (top-k)</text>
+  <rect x="542" y="506" width="118" height="58" rx="9" fill="#fdf3d6" stroke="#caa94a" stroke-width="1.5"/>
+  <text x="601" y="532" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">assemble</text>
+  <text x="601" y="552" class="hand" font-size="15" fill="#6b5a1f" text-anchor="middle">prompt</text>
+
+  <!-- Corpus -->
+  <rect x="430" y="300" width="250" height="120" rx="12" fill="#e8f5ec" stroke="#4a9d6a" stroke-width="2"/>
+  <text x="555" y="328" class="hand" font-size="18" fill="#2f6b45" text-anchor="middle">Corpus (~12 chunks)</text>
+  <text x="555" y="352" class="hand" font-size="14" fill="#3f7a55" text-anchor="middle">STRIDE · OWASP LLM Top 10</text>
+  <text x="555" y="372" class="hand" font-size="14" fill="#3f7a55" text-anchor="middle">MITRE ATLAS</text>
+  <text x="555" y="392" class="hand" font-size="14" fill="#3f7a55" text-anchor="middle">synthetic threat models</text>
+
+  <!-- LM Studio backend -->
+  <rect x="800" y="320" width="240" height="150" rx="12" fill="#fde8f1" stroke="#d6649a" stroke-width="2"/>
+  <text x="920" y="356" class="hand" font-size="20" fill="#9c2f63" text-anchor="middle">LM Studio</text>
+  <text x="920" y="382" class="hand" font-size="15" fill="#a8467a" text-anchor="middle">local LLM backend</text>
+  <text x="920" y="406" class="hand" font-size="15" fill="#a8467a" text-anchor="middle">chat + embeddings</text>
+  <text x="920" y="438" class="hand" font-size="14" fill="#a8467a" text-anchor="middle">OpenAI-compatible /v1</text>
+
+  <!-- flows -->
+  <line x1="160" y1="260" x2="160" y2="298" stroke="#3a3a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="420" x2="220" y2="460" stroke="#3a3a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="555" y1="420" x2="555" y2="504" stroke="#4a9d6a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="566" y="452" class="hand" font-size="13" fill="#3f7a55">index at startup</text>
+
+  <!-- RAG core to LM Studio (host IP hop) -->
+  <path d="M680 540 C 740 540, 740 400, 798 400" fill="none" stroke="#d6649a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="690" y="500" class="hand" font-size="14" fill="#9c2f63">host IP :1234</text>
+
+  <!-- sticky note: AzureOpenAI gotcha -->
+  <g transform="rotate(-3 900 560)">
+    <rect x="772" y="520" width="300" height="120" rx="6" fill="#fff6a8" stroke="#e0c83f" stroke-width="1.5"/>
+    <text x="788" y="548" class="hand" font-size="16" fill="#6b5a00">⚠ gotcha</text>
+    <text x="788" y="572" class="hand" font-size="14" fill="#4a4a2a">AzureOpenAI client 404s — it</text>
+    <text x="788" y="592" class="hand" font-size="14" fill="#4a4a2a">builds Azure-style paths LM</text>
+    <text x="788" y="612" class="hand" font-size="14" fill="#4a4a2a">Studio doesn't expose. Use the</text>
+    <text x="788" y="632" class="hand" font-size="14" fill="#4a4a2a">plain OpenAI client → host IP.</text>
+  </g>
+
+  <!-- sticky note: portability -->
+  <g transform="rotate(2.5 250 150)">
+    <rect x="402" y="176" width="280" height="92" rx="6" fill="#cdeffd" stroke="#5fb6e0" stroke-width="1.5"/>
+    <text x="418" y="204" class="hand" font-size="16" fill="#1f5a73">swap .env only</text>
+    <text x="418" y="228" class="hand" font-size="14" fill="#2a4a55">point BASE_URL at a hosted</text>
+    <text x="418" y="248" class="hand" font-size="14" fill="#2a4a55">model — no code changes.</text>
+  </g>
+</svg>
